@@ -1,4 +1,4 @@
-/* ZipBill's home page. One loop reads the scroll and moves every scene (Giga, 19 Dec 2026: "very advanced
+/* ZipBill's home page (sizes 15% under the first ones, Giga 20 Dec 2026: lengths here agree with the stylesheets). One loop reads the scroll and moves every scene (Giga, 19 Dec 2026: "very advanced
    website ... full of smooth animation"). It only moves what the page already says; nothing is loaded or sent. */
 (() => {
   'use strict';
@@ -122,9 +122,9 @@
     setTimeout(ready, 1600);
     onMeasure.push(() => {
       // The bar floats over the top of the page: everything is laid out under its bottom edge
-      const bar = head ? Math.round(head.getBoundingClientRect().bottom) : 62;
-      const pw = pc.offsetWidth, ph = pw * 2622 / 1206, narrow = innerWidth < 700;
-      const end = Math.min(narrow ? 1.25 : 1.05, (vh - bar - 40) / ph);
+      const bar = head ? Math.round(head.getBoundingClientRect().bottom) : 53;
+      const pw = pc.offsetWidth, ph = pw * 2622 / 1206, narrow = innerWidth < 595;
+      const end = Math.min(narrow ? 1.25 : 1.05, (vh - bar - 34) / ph);
       // The phone grows from its bottom edge, so its middle ends at bottom - end * ph / 2: bring that to the middle of the screen
       const want = bar + (vh - bar) / 2;
       g = { pw, ph, end, narrow, dy: want - (stage.offsetTop + ph - end * ph / 2) };
@@ -133,18 +133,18 @@
       const a = io3(seg(p, 0, .6)), c = seg(p, 0, .34), late = seg(p, .6, 1);
       const mx = ptr.x, my = ptr.y;
       copy.style.opacity = (1 - out3(c)).toFixed(3);
-      copy.style.transform = `translate3d(${(-mx * 6).toFixed(2)}px, ${(-c * vh * .17 - my * 4).toFixed(2)}px, 0) scale(${(1 - c * .06).toFixed(4)})`;
-      stage.style.transform = `translate3d(${(mx * 10).toFixed(2)}px, ${(g.dy * a + my * 6 - late * 18).toFixed(2)}px, 0)`;
+      copy.style.transform = `translate3d(${(-mx * 5.1).toFixed(2)}px, ${(-c * vh * .17 - my * 3.4).toFixed(2)}px, 0) scale(${(1 - c * .06).toFixed(4)})`;
+      stage.style.transform = `translate3d(${(mx * 8.5).toFixed(2)}px, ${(g.dy * a + my * 5.1 - late * 15.3).toFixed(2)}px, 0)`;
       const tilt = 16 * (1 - a);
-      pc.style.transform = `perspective(1500px) rotateX(${tilt.toFixed(3)}deg) scale(${lerp(1, g.end, a).toFixed(4)})`;
+      pc.style.transform = `perspective(1275px) rotateX(${tilt.toFixed(3)}deg) scale(${lerp(1, g.end, a).toFixed(4)})`;
       const spread = (g.narrow ? lerp(.9, 1.02, a) : lerp(1.0, 1.15, a)) + late * .05;
       const sx = g.pw * spread, sy = g.ph * lerp(.08, .03, a);
       const ry = lerp(9, 17, a) + late * 4, sc = lerp(.86, .9, a);
-      pl.style.transform = `perspective(1500px) translate3d(${(-sx).toFixed(2)}px, ${sy.toFixed(2)}px, -40px) rotateX(${tilt.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg) scale(${sc.toFixed(4)})`;
-      pr.style.transform = `perspective(1500px) translate3d(${sx.toFixed(2)}px, ${sy.toFixed(2)}px, -40px) rotateX(${tilt.toFixed(3)}deg) rotateY(${(-ry).toFixed(3)}deg) scale(${sc.toFixed(4)})`;
+      pl.style.transform = `perspective(1275px) translate3d(${(-sx).toFixed(2)}px, ${sy.toFixed(2)}px, -34px) rotateX(${tilt.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg) scale(${sc.toFixed(4)})`;
+      pr.style.transform = `perspective(1275px) translate3d(${sx.toFixed(2)}px, ${sy.toFixed(2)}px, -34px) rotateX(${tilt.toFixed(3)}deg) rotateY(${(-ry).toFixed(3)}deg) scale(${sc.toFixed(4)})`;
       bank.style.setProperty('--part', io3(seg(p, .03, .5)).toFixed(4));
-      bank.style.transform = `translate3d(${(mx * 22).toFixed(2)}px, ${(my * 6).toFixed(2)}px, 0)`;
-      far.style.transform = `translate3d(${(-mx * 16).toFixed(2)}px, ${(-p * 70 - my * 10).toFixed(2)}px, 0)`;
+      bank.style.transform = `translate3d(${(mx * 18.7).toFixed(2)}px, ${(my * 5.1).toFixed(2)}px, 0)`;
+      far.style.transform = `translate3d(${(-mx * 13.6).toFixed(2)}px, ${(-p * 59.5 - my * 8.5).toFixed(2)}px, 0)`;
     }, { still: 0, pointer: true });
   }
 
@@ -154,12 +154,19 @@
     const items = [];
     for (const node of Array.from(para.childNodes)) {
       if (node.nodeType === 3) {
-        const frag = document.createDocumentFragment();
+        const frag = document.createDocumentFragment(), before = node.previousSibling;
+        let first = true;
         // Words only: a space inside a word's box can wrap to the next line and stretch the box across both
         for (const part of node.textContent.match(/\S+|\s+/g) || []) {
-          if (!part.trim()) { frag.appendChild(document.createTextNode(part)); continue; }
+          if (!part.trim()) { frag.appendChild(document.createTextNode(part)); first = false; continue; }
           const w = document.createElement('span'); w.className = 'w'; w.textContent = part;
-          frag.appendChild(w); items.push({ el: w, k: -1 });
+          items.push({ el: w, k: -1 });
+          // A comma or full stop right after a chip stays on the chip's line, never starts the next one
+          if (first && before && before.classList && before.classList.contains('chip')) {
+            const tie = document.createElement('span'); tie.className = 'tie';
+            before.replaceWith(tie); tie.append(before, w);
+          } else frag.appendChild(w);
+          first = false;
         }
         node.replaceWith(frag);
       } else if (node.classList && node.classList.contains('chip')) items.push({ el: node, chip: true, k: -1 });
@@ -211,7 +218,7 @@
     let T = [], W = 0, rowsH = 0, saved = null;
     onMeasure.push(() => {
       W = teeth.clientWidth;
-      let P = W < 420 ? 13 : 15;
+      let P = W < 357 ? 11.05 : 12.75;
       const n = Math.max(8, Math.floor(W / P)); P = W / n;
       teeth.style.setProperty('--pitch', P.toFixed(2) + 'px');
       if (T.length !== n * 2) {
@@ -223,14 +230,14 @@
       }
       for (const t of T) {
         const x = t.i * P + (t.up ? 0 : P / 2);
-        t.el.style.left = x.toFixed(2) + 'px'; t.el.style.top = (t.up ? 25 : 42) + 'px'; t.cx = x + P / 2;
+        t.el.style.left = x.toFixed(2) + 'px'; t.el.style.top = (t.up ? 21.25 : 35.7) + 'px'; t.cx = x + P / 2;
       }
       rowsH = rows.scrollHeight;
     });
     scene(sec, p => {
       const zq = io3(seg(p, .1, .62));
-      const X = lerp(-14, W + 14, zq);
-      const R = W < 420 ? 105 : 150, maxO = W < 420 ? 12 : 16;
+      const X = lerp(-11.9, W + 11.9, zq);
+      const R = W < 357 ? 89.25 : 127.5, maxO = W < 357 ? 10.2 : 13.6;
       for (const t of T) {
         const d = t.cx - X;
         let o = 0, ang = 0;
@@ -247,10 +254,10 @@
         hint.textContent = isSaved ? 'Saved. That’s all there is to it.' : 'Scroll to pull the zip';
       }
       const c = io3(seg(p, .7, .88));
-      zp.style.height = (92 * (1 - c)).toFixed(1) + 'px';
+      zp.style.height = (78.2 * (1 - c)).toFixed(1) + 'px';
       op(zp, clamp(1 - c * 1.7));
-      thead.style.height = (34 * c).toFixed(1) + 'px';
-      thead.style.marginBottom = (10 * c).toFixed(1) + 'px';
+      thead.style.height = (28.9 * c).toFixed(1) + 'px';
+      thead.style.marginBottom = (8.5 * c).toFixed(1) + 'px';
       op(thead, c);
       rows.style.height = (rowsH * c).toFixed(1) + 'px';
       op(rows, c);
@@ -266,17 +273,20 @@
     const paper = $('.paper', sec), lines = $$('.paper .ln', sec), items = $$('.paper .it', sec), extraLine = $('.paper .ex', sec);
     const adds = $('.adds', sec), scan = $('.scan', sec), fly = $('.fly', sec);
     const zipbar = $('.zipbar', sec), card = $('.billcard', sec), sends = $$('.sends > span', sec), go = $('.sends .go', sec);
-    const shares = [[68000, 0, 0], [0, 96000, 0], [0, 0, 145000], [25000, 25000, 25000]];
-    const extras = [13950, 18150, 25500];
-    ['Y', 'D', 'R', 'All'].forEach((m, i) => items[i].setAttribute('data-mark', m));
+    // You, Dea, Riyan and Viola: each line's share, then each one's part of service and tax (15% of their lines)
+    const shares = [[68000, 0, 0, 0], [0, 96000, 0, 0], [0, 0, 145000, 0], [0, 0, 0, 62000], [25000, 25000, 25000, 25000]];
+    const extras = [13950, 18150, 25500, 13050];
+    const all = [0, 1, 2, 3];
+    ['Y', 'D', 'R', 'V', 'All'].forEach((m, i) => items[i].setAttribute('data-mark', m));
     const chip = (text, ex) => { const el = document.createElement('span'); el.className = ex ? 'fc ex' : 'fc'; el.textContent = text; fly.appendChild(el); return el; };
-    const W = [[.36, .43], [.43, .5], [.5, .57], [.57, .64], [.645, .7]];
+    const W = [[.35, .405], [.405, .46], [.46, .515], [.515, .57], [.57, .63], [.64, .7]];
     const flights = [
       { win: W[0], from: items[0], item: 0, chips: [{ to: 0, el: chip('Nasi goreng · 68,000') }] },
       { win: W[1], from: items[1], item: 1, chips: [{ to: 1, el: chip('Sate lilit · 96,000') }] },
       { win: W[2], from: items[2], item: 2, chips: [{ to: 2, el: chip('Bebek betutu · 145,000') }] },
-      { win: W[3], from: items[3], item: 3, chips: [0, 1, 2].map(f => ({ to: f, dx: (f - 1) * 46, el: chip('Es kelapa · 25,000') })) },
-      { win: W[4], from: extraLine, extra: true, chips: [0, 1, 2].map(f => ({ to: f, dx: (f - 1) * 50, el: chip('+' + rp(extras[f]), true) })) },
+      { win: W[3], from: items[3], item: 3, chips: [{ to: 3, el: chip('Nasi campur · 62,000') }] },
+      { win: W[4], from: items[4], item: 4, chips: all.map(f => ({ to: f, dx: (f - 1.5) * 40, el: chip('Es kelapa · 25,000') })) },
+      { win: W[5], from: extraLine, extra: true, chips: all.map(f => ({ to: f, dx: (f - 1.5) * 44, el: chip('+' + rp(extras[f]), true) })) },
     ];
     let y0 = 230, y1 = 470, lineY = [], step = -1, addsOn = null, sent = null;
     const glow = el => { el.classList.remove('glow'); void el.offsetWidth; el.classList.add('glow'); };
@@ -314,13 +324,14 @@
       // The faces stand up, and each line flies to whoever had it
       const fv = out3(seg(p, .27, .34));
       op(facesBox, fv); facesBox.style.transform = `translateY(${((1 - fv) * 18).toFixed(2)}px)`;
-      const parts = [0, 0, 0];
+      const parts = [0, 0, 0, 0];
       for (const f of flights) {
-        const t = seg(p, f.win[0], f.win[1]);
-        const landed = t >= .9;
-        if (landed) (f.extra ? extras : shares[f.item]).forEach((v, j) => { parts[j] += v; });
-        if (!f.extra && landed !== f.got) { f.got = landed; f.from.classList.toggle('got', landed); }
+        const ft = seg(p, f.win[0], f.win[1]), worth = f.extra ? extras : shares[f.item];
+        let landed = true;
         for (const c of f.chips) {
+          // A line shared by everyone sends one chip to each face, one after another, so they do not pile up
+          const lag = f.chips.length > 1 ? c.to * .06 : 0, t = seg(ft, lag, lag + 1 - .06 * (f.chips.length - 1));
+          if (t >= .9) parts[c.to] += worth[c.to]; else landed = false;
           if (t <= 0 || t >= .985) { if (c.vis) { c.vis = false; op(c.el, 0); } continue; }
           c.vis = true;
           const u = io3(seg(t, .12, .9));
@@ -331,6 +342,7 @@
           op(c.el, seg(t, 0, .1) * (1 - seg(t, .86, .98)));
           c.el.style.transform = `translate3d(${(x - c.w / 2).toFixed(2)}px, ${(y - c.h / 2).toFixed(2)}px, 0) scale(${sc.toFixed(4)})`;
         }
+        if (!f.extra && landed !== f.got) { f.got = landed; f.from.classList.toggle('got', landed); }
       }
       faces.forEach((f, j) => {
         if (parts[j] === f.part) return;
@@ -361,7 +373,7 @@
       let best = 0, bd = Infinity, frac = .5;
       spots.forEach((s, i) => { const d = Math.abs(s.top + s.h / 2 - mid); if (d < bd) { bd = d; best = i; frac = clamp((mid - s.top) / s.h); } });
       if (best !== active) { active = best; stepEls.forEach((el, i) => el.classList.toggle('on', i === best)); shots.forEach((im, i) => im.classList.toggle('on', i === best)); }
-      phone.style.transform = `perspective(1400px) rotateY(${((frac - .5) * -10).toFixed(3)}deg) rotateX(${((frac - .5) * 4).toFixed(3)}deg) translateY(${((frac - .5) * -26).toFixed(2)}px)`;
+      phone.style.transform = `perspective(1190px) rotateY(${((frac - .5) * -10).toFixed(3)}deg) rotateX(${((frac - .5) * 4).toFixed(3)}deg) translateY(${((frac - .5) * -22.1).toFixed(2)}px)`;
     }, { kind: 'view', still: .5, live: true });
   }
 
@@ -392,7 +404,7 @@
       if (pm !== half) { half = pm; ampm.textContent = pm ? 'PM' : 'AM'; }
       const fx = `translate3d(${(-p * ww * .06).toFixed(1)}px, 0, 0)`, nx = `translate3d(${(-p * ww * .16).toFixed(1)}px, 0, 0)`;
       for (let i = 0; i < 4; i++) { far[i].style.transform = fx; near[i].style.transform = nx; }
-      phone.style.transform = `translate3d(0, ${((.5 - p) * 44).toFixed(2)}px, 0) rotate(${((p - .5) * 3).toFixed(3)}deg)`;
+      phone.style.transform = `translate3d(0, ${((.5 - p) * 37.4).toFixed(2)}px, 0) rotate(${((p - .5) * 3).toFixed(3)}deg)`;
     }, { still: .36 });
   }
 
@@ -438,13 +450,13 @@
   $$('.reveal').forEach(el => seen.observe(el));
   $$('.tile[data-art=peek]').forEach(tile => {
     const ph = $('.peek .phone', tile);
-    scene(tile, p => { ph.style.setProperty('--lift', lerp(46, -26, p).toFixed(2) + 'px'); }, { kind: 'view', still: .5 });
+    scene(tile, p => { ph.style.setProperty('--lift', lerp(39.1, -22.1, p).toFixed(2) + 'px'); }, { kind: 'view', still: .5 });
   });
   if (finePointer && !still) $$('.bento .tile').forEach(t => {
     t.addEventListener('pointermove', e => {
       const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       t.style.transition = 'transform .18s ease-out, opacity .9s';
-      t.style.transform = `perspective(1100px) rotateX(${((.5 - y) * 4).toFixed(2)}deg) rotateY(${((x - .5) * 5).toFixed(2)}deg) translateY(-3px)`;
+      t.style.transform = `perspective(935px) rotateX(${((.5 - y) * 4).toFixed(2)}deg) rotateY(${((x - .5) * 5).toFixed(2)}deg) translateY(-2.55px)`;
       t.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); t.style.setProperty('--my', (y * 100).toFixed(1) + '%');
       t.classList.add('hover');
     });
