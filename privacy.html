@@ -82,15 +82,17 @@
   <p>For a shared Space we keep its name, currency and kind, who owns it, who is in it and who was invited by whom. What each member records for themselves in the Space stays on their own phone. The group sees the Space’s bills and its chat.</p>
   <h3>Messages, photos, voice notes and videos</h3>
   <p>ZipBill’s service passes messages on; it is not an archive. The words of a message are blanked once your friend’s phone has it, and the message is removed once your phone has been told. Photos, voice notes and videos are kept until every reader’s phone has them; one that no message points to is removed after an hour. Anything still waiting after 30 days is removed. Messages are not end-to-end encrypted: until they are delivered they are stored on ZipBill’s service.</p>
+  <h3>Reports</h3>
+  <p>You can report a person or a message in ZipBill. A report reaches us by e-mail, sent through Resend, with your name and username, theirs, the reason, anything you add and the words of the message you report, because our service keeps no messages of its own. We use it only to deal with the report and delete it when it is no longer needed. The person you report isn’t told who reported them.</p>
   <h3>Notifications</h3>
   <p>Only if you turn notifications on, your phone gives ZipBill’s service a token for Apple’s push service. A notification carries the sender’s name and the start of a message (up to 140 characters), or a bill’s title and amounts, and passes through Apple Push Notification service. The token is removed when you turn notifications off, sign out or delete your account.</p>
 
   <h2 id="receipts">Receipts read by AI</h2>
-  <p>ZipBill always reads a receipt on your iPhone first, with Apple’s text recognition and, on iPhones that have it, Apple Intelligence on the phone. Nothing leaves the phone for that. If you aren’t signed in, that is the only reading.</p>
-  <p>When you’re signed in, the picture you scan is also sent to ZipBill’s service and passed to an AI service to be read: Google’s Gemini on the free plan, and Anthropic’s Claude on ZipBill Pro. The phone makes a new copy of the picture for this, sometimes in two to four pieces for a long receipt. When a reading doesn’t add up, the AI service may be asked a second time with the lines it read. We don’t send your account, your name or your books with it.</p>
+  <p>ZipBill always reads a receipt on your iPhone first, with Apple’s text recognition and, on iPhones that have it, Apple Intelligence on the phone. Nothing leaves the phone for that. If you aren’t signed in, or you chose to keep it that way, that is the only reading.</p>
+  <p>When you’re signed in, ZipBill asks you once, before anything is sent, whether receipts may be read by AI. You can change your answer any time under You, Your data. If you say yes, the picture you scan is also sent to ZipBill’s service and passed to an AI service to be read: Google’s Gemini on the free plan, and Anthropic’s Claude on ZipBill Pro. The phone makes a new copy of the picture for this, sometimes in two to four pieces for a long receipt. When a reading doesn’t add up, the AI service may be asked a second time with the lines it read. We don’t send your account, your name or your books with it.</p>
   <ul>
     <li>ZipBill keeps no copy of the picture or of what was read. Our logs note which AI service answered and any error, with the digits of amounts hidden.</li>
-    <li>Each AI service handles what it receives under its own terms. On the free tier of Google’s Gemini service, Google may use what is sent to improve its products. Don’t scan a receipt you wouldn’t want read that way, or scan it while signed out.</li>
+    <li>Each AI service handles what it receives under its own terms. On the free tier of Google’s Gemini service, Google may use what is sent to improve its products. If you don’t want that, choose “Only on this iPhone”.</li>
     <li>You check every line before anything is saved, and nothing is saved by reading alone.</li>
   </ul>
 
